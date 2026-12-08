@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+  <title>Survey Mate - WebGL CAD Viewer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body, #cad-container { width: 100%; height: 100%; overflow: hidden; background-color: #05080E; font-family: monospace; color: #ffffff; }
+    #canvas-viewport { width: 100%; height: 100%; display: block; touch-action: none; }
+    #loading-overlay {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(5, 8, 14, 0.92); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; z-index: 100; transition: opacity 0.3s;
+    }
+    .spinner {
+      width: 44px; height: 44px; border: 4px solid rgba(0, 229, 255, 0.2);
+      border-top-color: #00E5FF; border-radius: 50%; animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    #loading-text { margin-top: 14px; font-size: 13px; color: #00E5FF; font-weight: bold; }
+    #error-notice {
+      display: none; position: absolute; top: 20px; left: 20px; right: 20px;
+      padding: 12px 16px; background: rgba(239, 68, 68, 0.9); color: white;
+      border-radius: 10px; font-size: 12px; z-index: 150; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+  </style>
+  <script src="dxf_viewer_bundle.js"></script>
+</head>
+<body>
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <div id="loading-text">جاري تحميل ومعالجة خريطة الـ CAD أوفلاين...</div>
+  </div>
+  <div id="error-notice"></div>
+  <div id="cad-container">
+    <canvas id="canvas-viewport"></canvas>
+  </div>
+
+  <script>
+    let cadViewer = null;
+
+    document.addEventListener("DOMContentLoaded", function() {
+      try {
+        const container = document.getElementById('cad-container');
+        const canvas = document.getElementById('canvas-viewport');
+
+        if (window.DxfViewerEngine) {
+          cadViewer = new window.DxfViewerEngine({
+            canvas: canvas,
+            container: container,
+            backgroundColor: 0x05080E,
+            autoFit: true,
+          });
+        }
+      } catch (err) {
+        showError("Initialization error: " + err.message);
+      }
+    });
+
+    function loadDxfContent(dxfText) {
+      showLoading(true);
+      const startTime = performance.now();
+
+      setTimeout(() => {
+        try {
+          if (!cadViewer && window.DxfViewerEngine) {
+            const container = document.getElementById('cad-container');
+            const canvas = document.getElementById('canvas-viewport');
+            cadViewer = new window.DxfViewerEngine({
+              canvas: canvas,
+              container: container,
+              backgroundColor: 0x05080E,
+              autoFit: true,
+            });
+          }
+
+          if (cadViewer) {
+            const result = cadViewer.loadDxf(dxfText);
+            const loadTimeMs = Math.round(performance.now() - startTime);
+
+            showLoading(false);
+
+            if (window.flutter_inappwebview) {
+              window.flutter_inappwebview.callHandler('onDxfLoaded', {
+                success: true,
+                loadTimeMs: loadTimeMs,
+                totalEntities: result.totalEntities || 0,
+                layersCount: result.layers ? Object.keys(result.layers).length : 0,
+                layers: result.layers || {},
+                entityCounts: result.entityCounts || {},
+                minBounds: result.minBounds || { x: 0, y: 0, z: 0 },
+                maxBounds: result.maxBounds || { x: 500, y: 500, z: 0 },
+              });
+            }
+          } else {
+            showLoading(false);
+          }
+        } catch (err) {
+          showLoading(false);
+          showError("CAD Parsing Error: " + err.message);
+          if (window.flutter_inappwebview) {
+            window.flutter_inappwebview.callHandler('onDxfLoaded', {
+              success: false,
+              error: err.message,
+            });
+          }
+        }
+      }, 50);
+    }
+
+    function setLayerVisibility(layerName, isVisible) {
+      if (cadViewer) {
+        cadViewer.setLayerVisibility(layerName, isVisible);
+      }
+    }
+
+    function zoomExtents() {
+      if (cadViewer) {
+        cadViewer.zoomExtents();
+      }
+    }
+
+    function showLoading(show) {
+      const el = document.getElementById('loading-overlay');
+      if (el) el.style.display = show ? 'flex' : 'none';
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('error-notice');
+      if (el) {
+        el.innerText = msg;
+        el.style.display = 'block';
+        setTimeout(() => { el.style.display = 'none'; }, 5000);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "git_head": "",
+    "git_status": "",
+    "date": "2026-12-08T21:06:38.560863",
+    "script_sha256": "3E6ABD72B09601004AD2CE2F8CE384173B3CF0E21C1CBEC43E2E7CA757B68A02",
+    "report_timestamp": "20261208_210638"
+  },
+  "code_hygiene": {
+    "empty_catch_hits": [],
+    "magnitude_rule_hits": [],
+    "mock_keyword_hits": [
+      "lib\\features\\file_converter\\domain\\services\\file_converter_orchestrator.dart:216: '[VALIDATION_ERROR] file_converter_orchestrator.dart:175 | FAILED: DWG source (${(fileInfo.size / 1024).toStringAsFixed(1)} KB) produced DXF output of only ${(length / 1024).toStringAsFixed(1)} KB (< 100 KB). Result rejected to prevent dummy output.',"
+    ],
+    "filename_branch_hits": [],
+    "catch_review_count": 56
+  },
+  "measurements": {
+    "GSAT.dwg": {
+      "source_size": 870350,
+      "source_sha256": "EA828BC2647E423EC3498F9389C3D6FFE71C216BEB22CBB3B4A192D2DE086ACF",
+      "dwg2dxf_exit_code": 0,
+      "output_dxf_size": 1015364,
+      "output_dxf_sha256": "C77527C183D09CA51E70137DF91BE5D6012EF4485B15663812781F7578A5C29A",
+      "acadver": "AC1032",
+      "auditor_errors": 0,
+      "total_modelspace": 1891,
+      "histogram_by_type": {
+        "LWPOLYLINE": 153,
+        "TEXT": 1183,
+        "CIRCLE": 62,
+        "MTEXT": 187,
+        "LEADER": 2,
+        "POINT": 266
+      },
+      "histogram_by_layer": {
+        "A-SLAB-EDGE": 147,
+        "001-X-MHILLS-MP-SITE-0105$0$A-ELEV-HIDN": 6,
+        "pntdesc": 329,
+        "THREE BEDROOM TYPE 02$0$A-DOOR-TMB": 124,
+        "V-NODE-TEXT": 133,
+        "SA-POINTS": 264,
+        "SA-POINT ELVATION": 258,
+        "SA-POINT DESCRAPTION": 252,
+        "SA-POINT NAME": 258,
+        "0": 78,
+        "pntno": 2,
+        "pntelev": 2
+      },
+      "exact_count": 1851,
+      "approx_count": 2,
+      "missing_count": 0,
+      "first_5_points": [
+        {
+          "handle": "15A9",
+          "layer": "SA-POINTS",
+          "x": 645817.542,
+          "y": 811958.723,
+          "z": 170.41
+        },
+        {
+          "handle": "15AD",
+          "layer": "SA-POINTS",
+          "x": 645813.412,
+          "y": 811937.903,
+          "z": 170.301
+        },
+        {
+          "handle": "15B1",
+          "layer": "SA-POINTS",
+          "x": 645815.354,
+          "y": 811930.921,
+          "z": 169.735
+        },
+        {
+          "handle": "15B5",
+          "layer": "SA-POINTS",
+          "x": 645777.821,
+          "y": 811901.807,
+          "z": 168.701
+        },
+        {
+          "handle": "15B9",
+          "layer": "SA-POINTS",
+          "x": 645777.619,
+          "y": 811894.793,
+          "z": 168.512
+        }
+      ]
+    },
+    "PENZ.csv": {
+      "source_size": 194845,
+      "source_sha256": "292BDF7B01FD45B44F7FD31C41B7F7E909E0D67AEEA8DD9659D11920A2CE6CC6",
+      "line_count": 4777,
+      "parsed_rows": 4777,
+      "rejected_rows": 0,
+      "unique_ids": 4777,
+      "code_counts": {
+        "S": 4478,
+        "R": 295,
+        "B": 4
+      },
+      "bounds": {
+        "e_min": 645514.961,
+        "e_max": 645843.396,
+        "n_min": 811693.951,
+        "n_max": 811983.297,
+        "z_min": 160.361,
+        "z_max": 175.457
+      },
+      "first_row": {
+        "id": "44",
+        "easting": 645514.961,
+        "northing": 811815.307,
+        "elevation": 170.312,
+        "code": "S"
+      },
+      "rows_2_to_5": [
+        {
+          "id": "45",
+          "easting": 645516.751,
+          "northing": 811815.929,
+          "elevation": 170.251,
+          "code": "S"
+        },
+        {
+          "id": "46",
+          "easting": 645517.471,
+          "northing": 811816.565,
+          "elevation": 170.81,
+          "code": "S"
+        },
+        {
+          "id": "47",
+          "easting": 645518.97,
+          "northing": 811817.28,
+          "elevation": 170.884,
+          "code": "S"
+        },
+        {
+          "id": "48",
+          "easting": 645520.46,
+          "northing": 811817.795,
+          "elevation": 170.927,
+          "code": "S"
+        }
+      ]
+    }
+  }
+}

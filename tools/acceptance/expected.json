@@ -1,0 +1,49 @@
+{
+  "GSAT.dwg": {
+    "file_path": "C:\\Users\\HP - Z440\\Downloads\\GSAT.dwg",
+    "expected_sha256": "EA828BC2647E423EC3498F9389C3D6FFE71C216BEB22CBB3B4A192D2DE086ACF",
+    "expected_size": 870350,
+    "acadver": "AC1032",
+    "total_modelspace": 1891,
+    "exact_count": 1851,
+    "approx_count": 40,
+    "missing_count": 0,
+    "histogram_by_type": {
+      "TEXT": 1183,
+      "POINT": 266,
+      "MTEXT": 187,
+      "LWPOLYLINE": 153,
+      "CIRCLE": 62,
+      "INSERT": 38,
+      "LEADER": 2
+    }
+  },
+  "PENZ.csv": {
+    "file_path": "C:\\Users\\HP - Z440\\Downloads\\PENZ.csv",
+    "expected_sha256": "292BDF7B01FD45B44F7FD31C41B7F7E909E0D67AEEA8DD9659D11920A2CE6CC6",
+    "expected_size": 194845,
+    "line_count": 4777,
+    "parsed_rows": 4777,
+    "rejected_rows": 0,
+    "code_counts": {
+      "S": 4478,
+      "R": 295,
+      "B": 4
+    },
+    "bounds": {
+      "e_min": 645514.961,
+      "e_max": 645843.396,
+      "n_min": 811693.951,
+      "n_max": 811983.297,
+      "z_min": 160.361,
+      "z_max": 175.457
+    },
+    "first_row": {
+      "id": "44",
+      "easting": 645514.961,
+      "northing": 811815.307,
+      "elevation": 170.312,
+      "code": "S"
+    }
+  }
+}
